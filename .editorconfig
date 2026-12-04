@@ -1,0 +1,66 @@
+# Slovo: shared editor settings for backend (.NET) and frontend (Angular)
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+
+# ---------- C# ----------
+[*.cs]
+indent_size = 4
+
+# Namespaces & usings
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:suggestion
+
+# Style preferences
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_prefer_braces = true:suggestion
+csharp_style_expression_bodied_methods = when_on_single_line:suggestion
+csharp_style_expression_bodied_properties = true:suggestion
+dotnet_style_readonly_field = true:suggestion
+
+# Naming: interfaces start with I
+dotnet_naming_rule.interfaces_prefixed_i.severity = warning
+dotnet_naming_rule.interfaces_prefixed_i.symbols = interface_symbols
+dotnet_naming_rule.interfaces_prefixed_i.style = prefix_i_style
+dotnet_naming_symbols.interface_symbols.applicable_kinds = interface
+dotnet_naming_style.prefix_i_style.required_prefix = I
+dotnet_naming_style.prefix_i_style.capitalization = pascal_case
+
+# Naming: private fields are _camelCase
+dotnet_naming_rule.private_fields_underscore.severity = warning
+dotnet_naming_rule.private_fields_underscore.symbols = private_field_symbols
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel_style
+dotnet_naming_symbols.private_field_symbols.applicable_kinds = field
+dotnet_naming_symbols.private_field_symbols.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel_style.required_prefix = _
+dotnet_naming_style.underscore_camel_style.capitalization = camel_case
+
+# Naming: async methods end with Async
+dotnet_naming_rule.async_methods_suffix.severity = suggestion
+dotnet_naming_rule.async_methods_suffix.symbols = async_method_symbols
+dotnet_naming_rule.async_methods_suffix.style = async_suffix_style
+dotnet_naming_symbols.async_method_symbols.applicable_kinds = method
+dotnet_naming_symbols.async_method_symbols.required_modifiers = async
+dotnet_naming_style.async_suffix_style.required_suffix = Async
+dotnet_naming_style.async_suffix_style.capitalization = pascal_case
+
+# ---------- Project / build files ----------
+[*.{csproj,props,targets,slnx,xml}]
+indent_size = 2
+
+# ---------- Frontend ----------
+[*.{ts,js,html,css,scss,json}]
+indent_size = 2
+
+[*.ts]
+quote_type = single
